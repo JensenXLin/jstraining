@@ -9,19 +9,30 @@
   <body>
     <div id="example"></div>
     <script type="text/babel">
-      var d = new Date()
-      
+      let d = new Date()
+      let formedDate =  `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`
+
   class MyTitle extends React.Component {
     constructor(...args) {
       super(...args);
+      // 状态
       this.state = {
-        text: 'W1'
+        text: 'World',
+        // 添加开关变量
+        isClicked: false
       };
     }
 
     handleClick() {
       this.setState({
-        text: 'no'
+        text: formedDate
+      });
+
+      // toggle 效果
+      let isClicked = !this.state.isClicked;
+      this.setState({
+        isClicked: isClicked,
+        text: isClicked ? formedDate : 'World'
       });
     }
 
