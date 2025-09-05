@@ -9,17 +9,19 @@
   <body>
     <div id="example"></div>
     <script type="text/babel">
+      var d = new Date()
+      
   class MyTitle extends React.Component {
     constructor(...args) {
       super(...args);
       this.state = {
-        text: 'World'
+        text: 'W1'
       };
     }
 
     handleClick() {
       this.setState({
-        text: 'Clicked'
+        text: 'no'
       });
     }
 

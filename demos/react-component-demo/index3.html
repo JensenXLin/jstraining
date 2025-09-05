@@ -8,23 +8,36 @@
   </head>
   <body>
     <div id="example"></div>
+    <!-- type:非普通JS，等待babel执行 -->
     <script type="text/babel">
   class MyTitle extends React.Component {
+    // 组件的构造函数 会在创建实例时自动调用
     constructor(...args) {
+      // 初始化父类
       super(...args);
+      // this.state对象用来存放内部状态
+      // 是自定义的初始状态
+      // state是React组件的内部数据仓库
       this.state = {
-        name: '访问者'
+        name: '请输入您的姓名'
       };
     }
-
+    // 处理监听函数 的自定义方法
     handleChange(e) {
       let name = e.target.value;
+      // 必须使用这个方法来修改状态 不能直接使用this.state.name
       this.setState({
         name: name
       });
+      // 使用这个方法会在状态修改后，React会自动调用组件的render()方法，用新的状态渲染页面
     }
-
+    // 这个自定义组件所输出的内容
     render() {
+      // {this.handleChange.bind(this)}运用了插值表达
+      // onChange是事件属性，代表当内容改变时
+      // this.handleChange指向我们上次定义的方法
+      // bind(this) 创建一个新的函数，当这个新函数被调用时，内部的this关键字会被永久绑定
+      // this.state.name会读取状态的当前值并且展示出来
       return <div>
         <input type="text" onChange={this.handleChange.bind(this)} />
         <p>你好，{this.state.name}</p>
@@ -32,6 +45,7 @@
     }
   };
 
+  // 最终呈现位置以及调用的组件
   ReactDOM.render(
     <MyTitle/>,
     document.getElementById('example')

@@ -11,12 +11,15 @@
     <script type="text/babel">
   class MyTitle extends React.Component {
     render() {
+      // 组件内部通过 this.props 传参
       return <h1 style={{color: this.props.color}}>Hello World</h1>;
     }
   };
 
   ReactDOM.render(
-    <MyTitle color="red" />,
+    // 使用摸具
+    <MyTitle color="pink" />,
+    // 模具位置
     document.getElementById('example')
   );
     </script>

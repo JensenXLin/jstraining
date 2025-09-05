@@ -9,14 +9,22 @@
   <body>
     <div id="example"></div>
     <script type="text/babel">
+  // ES6 语法 表示自定义一个类 继承基类React.Component
+  // React 规定自定义组件的第一个字母必须大写，以便与内置的原生类区分
+  // 每个组件都必须有render方法，定义输出的样式
   class MyTitle extends React.Component {
+    // 创建摸具
     render() {
+      // 摸具内容
       return <h1>Hello World</h1>;
     }
   };
-
+  // 使用摸具的位置
   ReactDOM.render(
+    // 使用Mytitle摸具
+    // <MyTitle></MyTitle> 也可以
     <MyTitle/>,
+    // 使用摸具的位置
     document.getElementById('example')
   );
     </script>
